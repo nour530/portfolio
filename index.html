@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Mansour — Full-Stack Developer</title>
+<meta name="description" content="Nour Mansour, freelance full-stack developer in Tunisia. Web apps, REST APIs (FastAPI, Spring Boot), Angular front ends, desktop apps and AI features.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, warm — a developer who ships for clients.
+   IDEA: the page behaves like a dev's own terminal + API: requests in, finished products out.
+   PICTURE: a live terminal window in the hero that types a request to "hire" Nour and gets a JSON answer.
+   COLOUR and TYPE: night ink #0a0c10, signal coral #ff5a3c, cool blue #8fb3ff; Space Grotesk + JetBrains Mono for code.
+   LAYOUT: full-width dark bands; hero name huge left with the terminal right; stacks to one column under 900px. */
+:root{color-scheme:dark;--bg:#0a0c10;--bg2:#10131a;--card:#141823;--line:#232a38;--ink:#eef1f6;--mute:#98a2b3;--acc:#ff5a3c;--acc2:#8fb3ff;--ok:#3ddc97;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:600}
+.lede{color:var(--mute);max-width:62ch;margin:14px 0 0}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--mono);color:var(--acc2)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px "Space Grotesk",system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#140703}
+.btn.p:hover{filter:brightness(1.1)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(10,12,16,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{font:700 20px var(--mono);text-decoration:none}.logo b{color:var(--acc)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--card)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,88px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(255,90,60,.22),transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-size:15px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+.name{font-size:clamp(56px,9vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.92;margin:22px 0 18px}
+.name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.role{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0}
+.role em{font-style:normal;color:var(--acc)}
+.hero p.lede{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.term{background:#07090d;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.term .bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#0d1017}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:10px;font:13px var(--mono);color:var(--mute)}
+.term pre{margin:0;padding:20px;font:14px/1.7 var(--mono);color:#cfd6e4;min-height:380px;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:var(--acc2)}.s{color:#a5e8b8}.n{color:#ffb38a}.c{color:#5e6b80}.pr{color:var(--acc)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--acc);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.socials{display:flex;gap:18px;margin-top:26px;font-size:15px;color:var(--mute);flex-wrap:wrap}
+.socials a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.socials a:hover{color:var(--ink);border-color:var(--acc)}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.03em}
+.stat span{color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.kv{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px 20px;margin:0}
+.kv dt{color:var(--mute);font-size:15px}.kv dd{margin:0}
+/* services */
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:40px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.25s}
+.svc article:hover{border-color:var(--acc);transform:translateY(-3px)}
+.svc svg{width:40px;height:40px;margin-bottom:18px}
+.svc p{color:var(--mute);margin:10px 0 14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{font:13px var(--mono);padding:4px 10px;border-radius:999px;background:#1b2130;color:#c3cbda}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:40px}
+.steps div{border-top:2px solid var(--line);padding-top:16px}
+.steps h3{font-size:19px}.steps p{color:var(--mute);margin:8px 0 0;font-size:16px}
+/* projects */
+.plist{display:grid;gap:20px;margin-top:40px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);align-items:center}
+.proj:nth-child(even) .shot{order:-1}
+.proj .kind{font:500 14px var(--mono);color:var(--acc)}
+.proj h3{font-size:clamp(26px,3vw,34px);margin:6px 0 12px}
+.proj p{color:var(--mute);margin:0 0 14px}
+.proj ul.feat{margin:0 0 18px;padding-left:18px;color:#c9d0dc;font-size:16px}
+.proj ul.feat li{margin:4px 0}
+.shot{border-radius:14px;border:1px solid var(--line);background:#0b0e14;aspect-ratio:16/10;overflow:hidden}
+.shot svg{width:100%;height:100%;display:block}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.mini article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.mini p{color:var(--mute);font-size:16px;margin:8px 0 14px}
+/* timeline */
+.tl{list-style:none;margin:40px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 34px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl .when{font:500 14px var(--mono);color:var(--acc2);white-space:nowrap}
+.tl h3{margin:4px 0 2px}.tl .where{color:var(--mute);font-size:15px}
+.tl p{margin:8px 0 0;color:#c9d0dc;max-width:70ch;font-size:16px}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:40px}
+.stack div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stack h3{font-size:17px;color:var(--mute);font-weight:500;margin-bottom:12px}
+/* console */
+.console{margin-top:32px}
+.console pre{min-height:260px;max-height:360px;overflow:auto}
+.console form{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 16px;font:15px var(--mono)}
+.console input{flex:1;background:transparent;border:0;color:var(--ink);font:16px var(--mono);min-height:44px;outline:none}
+.hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hint button{font:13px var(--mono);min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.hint button:hover{color:var(--ink);border-color:var(--acc2)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px)}
+.cinfo{display:grid;gap:14px;margin-top:28px}
+.cinfo div{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex-wrap:wrap}
+.cinfo small{display:block;color:var(--mute);font-size:13px}
+.cinfo button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+form.cf{display:grid;gap:14px}
+.cf label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.cf input,.cf select,.cf textarea{font:16px "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.cf textarea{min-height:140px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--acc);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out{font-size:15px;color:var(--ok);min-height:1.5em;margin:0}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hgrid,.about,.contact,.proj{grid-template-columns:1fr}.proj:nth-child(even) .shot{order:0}.term pre{min-height:300px}}
+@media(max-width:600px){.links{display:none}.row2{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.term pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">nour<b>.</b>dev</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#console">Console</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn p" href="#contact" style="min-height:42px;padding:0 18px">Hire me</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap hgrid">
+  <div>
+    <span class="status"><span class="dot"></span>Available for freelance projects</span>
+    <h1 class="name">Nour<span>Mansour</span></h1>
+    <p class="role">Full-stack developer — <em>Python, Angular &amp; Spring Boot</em></p>
+    <p class="lede">I build complete web, mobile and desktop applications: secure REST APIs, clean Angular interfaces, databases and Docker deployments. From the first spec to a product your users can open.</p>
+    <div class="cta">
+      <a class="btn p" href="#contact">Start a project</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/nour530">GitHub · nour530</a>
+      <a href="https://linkedin.com/in/nourmansour">LinkedIn</a>
+      <span>Nabeul, Tunisia · remote worldwide</span>
+    </div>
+  </div>
+  <div class="term" aria-label="Terminal animation">
+    <div class="bar"><i></i><i></i><i></i><span>nour@portfolio: ~</span></div>
+    <pre id="typed" aria-live="off"></pre>
+  </div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div class="reveal">
+    <span class="tag">// about</span>
+    <h2 style="margin-top:10px">I turn ideas into working software.</h2>
+    <p class="lede">I'm a graduate in Computer Technology (Web &amp; Multimedia Development) from ISET Kélibia. I've built production-style platforms with FastAPI, Spring Boot and Angular, worked in SCRUM teams with Git, and I care about the boring parts that make apps last: auth, tests, migrations, backups and docs.</p>
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>projects built</span></div>
+      <div class="stat"><b>3</b><span>internships</span></div>
+      <div class="stat"><b>3</b><span>platforms: web, mobile, desktop</span></div>
+      <div class="stat"><b>3</b><span>languages: Arabic, French, English</span></div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="bio">Biography</button>
+      <button role="tab" aria-selected="false" data-t="focus">Core focus</button>
+      <button role="tab" aria-selected="false" data-t="team">Teamwork</button>
+    </div>
+    <div class="panel" id="tabpanel" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="services"><div class="wrap">
+  <span class="tag">// services</span>
+  <h2 style="margin-top:10px">What I can build for you</h2>
+  <p class="lede">Fixed-scope projects or ongoing work. You get a working demo every week, clean code in your own repository and documentation at handover.</p>
+  <div class="svc" id="svc"></div>
+  <div class="steps">
+    <div><h3>Scope it together</h3><p>A short call to understand your users and goals, then a written plan with features, timeline and price.</p></div>
+    <div><h3>Build in small steps</h3><p>Weekly demos on a live link so you can test and adjust early, not at the end.</p></div>
+    <div><h3>Launch and hand over</h3><p>Deployment, a README and a short guide so you or your team can run it without me.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <span class="tag">// selected work</span>
+  <h2 style="margin-top:10px">Projects</h2>
+  <div class="plist" id="plist"></div>
+  <div class="mini" id="mini"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <span class="tag">// experience &amp; education</span>
+  <h2 style="margin-top:10px">Where I've worked and learned</h2>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+  <span class="tag">// tech stack</span>
+  <h2 style="margin-top:10px">Tools I use every day</h2>
+  <div class="stack" id="stk"></div>
+</div></section>
+
+<section class="band alt" id="console"><div class="wrap">
+  <span class="tag">// interactive console</span>
+  <h2 style="margin-top:10px">Ask the terminal</h2>
+  <p class="lede">Type a command, or tap one below.</p>
+  <div class="term console">
+    <div class="bar"><i></i><i></i><i></i><span>bash — nour@portfolio: ~</span></div>
+    <pre id="cout"></pre>
+    <form id="cform"><span class="pr">nour@portfolio:~$</span><input id="cin" autocomplete="off" spellcheck="false" aria-label="Command" placeholder="help"></form>
+  </div>
+  <div class="hint" id="hint"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <span class="tag">// contact</span>
+    <h2 style="margin-top:10px">Have a project in mind?</h2>
+    <p class="lede">Tell me what you want to build. I usually reply within 24 hours with questions or a first estimate.</p>
+    <div class="cinfo">
+      <div><span><small>Email</small>nourmansour301@email.com</span><button data-copy="nourmansour301@email.com">Copy</button></div>
+      <div><span><small>Phone / WhatsApp</small>+216 55 237 365</span><button data-copy="+21655237365">Copy</button></div>
+      <div><span><small>GitHub</small>github.com/nour530</span><a class="btn" style="min-height:40px" href="https://github.com/nour530">Open</a></div>
+    </div>
+  </div>
+  <form class="cf" id="cf" novalidate>
+    <div class="row2">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row2">
+      <label>Project type<select name="type"><option>Web application</option><option>REST API / backend</option><option>Mobile app</option><option>Desktop app</option><option>AI feature</option><option>Something else</option></select></label>
+      <label>Budget<select name="budget"><option>Not sure yet</option><option>Under 1,000 TND</option><option>1,000 – 3,000 TND</option><option>3,000 TND +</option></select></label>
+    </div>
+    <label>About your project<textarea name="msg" required placeholder="What should it do, who will use it, and when do you need it?"></textarea></label>
+    <button class="btn p" type="submit">Send by email</button>
+    <p class="out" id="cfout" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Designed &amp; developed by Nour Mansour</span><span>© 2026 · Nabeul, Tunisia</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* hero typing */
+const lines=[
+ ['<span class="pr">$</span> ','curl -X POST api.nour.dev/projects \\'],
+ ['','    -d \'{"client":"you","idea":"your app"}\''],
+ ['',''],
+ ['<span class="c">','// 200 OK</span>'],
+ ['','{'],
+ ['','  <span class="k">"developer"</span>: <span class="s">"Nour Mansour"</span>,'],
+ ['','  <span class="k">"role"</span>: <span class="s">"Full-Stack Developer"</span>,'],
+ ['','  <span class="k">"backend"</span>: [<span class="s">"FastAPI"</span>, <span class="s">"Spring Boot"</span>],'],
+ ['','  <span class="k">"frontend"</span>: [<span class="s">"Angular"</span>, <span class="s">"TypeScript"</span>],'],
+ ['','  <span class="k">"ships"</span>: [<span class="s">"web"</span>, <span class="s">"mobile"</span>, <span class="s">"desktop"</span>],'],
+ ['','  <span class="k">"projects_built"</span>: <span class="n">8</span>,'],
+ ['','  <span class="k">"available"</span>: <span class="n">true</span>'],
+ ['','}']
+];
+const pre=$('#typed');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){pre.innerHTML=lines.map(l=>l[0]+l[1]).join('\n')}
+else{
+ let i=0;
+ const step=()=>{
+  if(i>lines.length){return}
+  pre.innerHTML=lines.slice(0,i).map(l=>l[0]+l[1]).join('\n')+(i<lines.length?'\n':'')+'<span class="caret"></span>';
+  i++;setTimeout(step,i<3?520:170);
+ };
+ setTimeout(step,400);
+}
+
+/* about tabs */
+const tabs={
+ bio:`<dl class="kv"><dt>Current role</dt><dd>Freelance full-stack developer</dd><dt>Degree</dt><dd>Licence in Computer Technology, Web &amp; Multimedia — ISET Kélibia (2023–2026)</dd><dt>Final project</dt><dd>ExamGen educational platform: Spring Boot microservices, Angular, MongoDB</dd><dt>Location</dt><dd>Nabeul, Tunisia — working remotely</dd><dt>Languages</dt><dd>Arabic (native), French (professional), English (fluent)</dd></dl>`,
+ focus:`<dl class="kv"><dt>Backend</dt><dd>REST APIs with FastAPI and Spring Boot, JWT auth, SQLAlchemy and Alembic, rate limiting with Redis</dd><dt>Frontend</dt><dd>Angular and Angular Material, responsive layouts, mobile builds with Capacitor</dd><dt>Data &amp; AI</dt><dd>Pandas, scikit-learn, integrating the Claude API into products</dd><dt>DevOps</dt><dd>Docker Compose, nginx, HTTPS, automated backups, Git/GitHub</dd></dl>`,
+ team:`<dl class="kv"><dt>Methods</dt><dd>SCRUM / Agile sprints, UML, functional testing, technical documentation</dd><dt>Leadership</dt><dd>AIESEC — Team Leader (Exchange Sales), OCVP External Relations, OC Sales</dd><dt>What clients get</dt><dd>Clear updates, honest timelines, and someone used to coordinating with a team and with clients</dd></dl>`
+};
+const tp=$('#tabpanel');tp.innerHTML=tabs.bio;
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ tp.innerHTML=tabs[b.dataset.t];
+}));
+
+/* services */
+const ico={
+ web:'<svg viewBox="0 0 40 40" fill="none" stroke="#ff5a3c" stroke-width="2"><rect x="4" y="7" width="32" height="24" rx="3"/><path d="M4 13h32M14 36h12M20 31v5"/></svg>',
+ api:'<svg viewBox="0 0 40 40" fill="none" stroke="#8fb3ff" stroke-width="2"><path d="M14 10l-8 10 8 10M26 10l8 10-8 10M23 7l-6 26"/></svg>',
+ dev:'<svg viewBox="0 0 40 40" fill="none" stroke="#3ddc97" stroke-width="2"><rect x="11" y="4" width="18" height="32" rx="3"/><path d="M18 31h4"/></svg>',
+ ai:'<svg viewBox="0 0 40 40" fill="none" stroke="#ffb38a" stroke-width="2"><circle cx="20" cy="20" r="6"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4"/></svg>',
+ ops:'<svg viewBox="0 0 40 40" fill="none" stroke="#c3cbda" stroke-width="2"><rect x="6" y="8" width="28" height="9" rx="2"/><rect x="6" y="23" width="28" height="9" rx="2"/><path d="M11 12.5h.01M11 27.5h.01"/></svg>'
+};
+const svc=[
+ ['web','Web applications','Dashboards, platforms, booking and e-commerce apps with user accounts, roles and an admin panel.',['Angular','TypeScript','Spring Boot','FastAPI']],
+ ['api','APIs &amp; backends','Secure REST APIs with authentication, databases, migrations and Swagger docs your team can use.',['FastAPI','PostgreSQL','MongoDB','JWT']],
+ ['dev','Mobile &amp; desktop apps','One codebase for Android and iOS with Capacitor, or a Windows desktop app with Electron.',['Capacitor','Electron','Ionic']],
+ ['ai','AI features','CV and document analysis, chat assistants and smart recommendations built on the Claude API or your own model.',['Claude API','scikit-learn','Pandas']],
+ ['ops','Deployment &amp; maintenance','Docker setup, HTTPS, backups and bug fixes for an app that already exists.',['Docker','nginx','Linux','GitHub']]
+];
+$('#svc').innerHTML=svc.map(s=>`<article class="reveal">${ico[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p><ul class="chips">${s[3].map(c=>`<li>${c}</li>`).join('')}</ul></article>`).join('');
+
+/* project pictures (drawn mock screens) */
+const shotJob=`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0b0e14"/><rect x="0" y="0" width="320" height="22" fill="#121722"/><circle cx="12" cy="11" r="3" fill="#ff5f57"/><circle cx="22" cy="11" r="3" fill="#febc2e"/><circle cx="32" cy="11" r="3" fill="#28c840"/><rect x="14" y="34" width="120" height="152" rx="10" fill="#151b27"/><circle cx="74" cy="96" r="40" fill="none" stroke="#232a38" stroke-width="10"/><circle cx="74" cy="96" r="40" fill="none" stroke="#3ddc97" stroke-width="10" stroke-dasharray="211 251" transform="rotate(-90 74 96)" stroke-linecap="round"/><text x="74" y="102" fill="#eef1f6" font-size="22" font-family="Space Grotesk" font-weight="700" text-anchor="middle">84</text><text x="74" y="158" fill="#98a2b3" font-size="10" font-family="Space Grotesk" text-anchor="middle">ATS score</text><rect x="146" y="34" width="160" height="44" rx="8" fill="#151b27"/><rect x="156" y="46" width="90" height="7" rx="3" fill="#c3cbda"/><rect x="156" y="60" width="60" height="6" rx="3" fill="#5e6b80"/><rect x="262" y="46" width="34" height="18" rx="9" fill="#ff5a3c"/><rect x="146" y="88" width="160" height="44" rx="8" fill="#151b27"/><rect x="156" y="100" width="80" height="7" rx="3" fill="#c3cbda"/><rect x="156" y="114" width="70" height="6" rx="3" fill="#5e6b80"/><rect x="262" y="100" width="34" height="18" rx="9" fill="#8fb3ff"/><rect x="146" y="142" width="160" height="44" rx="8" fill="#151b27"/><rect x="156" y="154" width="96" height="7" rx="3" fill="#c3cbda"/><rect x="156" y="168" width="50" height="6" rx="3" fill="#5e6b80"/><rect x="262" y="154" width="34" height="18" rx="9" fill="#3ddc97"/></svg>`;
+const shotDish=`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0b0e14"/><rect x="24" y="14" width="96" height="176" rx="16" fill="#151b27" stroke="#232a38"/><rect x="34" y="30" width="76" height="46" rx="8" fill="#ff5a3c" opacity=".85"/><circle cx="72" cy="53" r="14" fill="#ffb38a"/><circle cx="72" cy="53" r="7" fill="#3ddc97"/><rect x="34" y="86" width="56" height="6" rx="3" fill="#c3cbda"/><rect x="34" y="98" width="40" height="5" rx="3" fill="#5e6b80"/><rect x="34" y="114" width="76" height="30" rx="8" fill="#1b2130"/><rect x="34" y="150" width="76" height="22" rx="11" fill="#ff5a3c"/><rect x="138" y="14" width="168" height="176" rx="12" fill="#121722"/><path d="M150 160 C190 150 190 90 230 80 S280 50 292 36" fill="none" stroke="#8fb3ff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="150" cy="160" r="7" fill="#3ddc97"/><circle cx="292" cy="36" r="7" fill="#ff5a3c"/><rect x="214" y="68" width="30" height="20" rx="5" fill="#ffb38a"/><rect x="150" y="26" width="70" height="8" rx="4" fill="#c3cbda"/><rect x="150" y="40" width="46" height="6" rx="3" fill="#5e6b80"/></svg>`;
+const shotEng=`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0b0e14"/><rect x="0" y="0" width="70" height="200" fill="#121722"/><rect x="12" y="20" width="46" height="8" rx="4" fill="#ff5a3c"/><rect x="12" y="44" width="40" height="6" rx="3" fill="#c3cbda"/><rect x="12" y="60" width="34" height="6" rx="3" fill="#5e6b80"/><rect x="12" y="76" width="38" height="6" rx="3" fill="#5e6b80"/><rect x="12" y="92" width="30" height="6" rx="3" fill="#5e6b80"/><rect x="86" y="18" width="120" height="10" rx="5" fill="#eef1f6"/><rect x="86" y="38" width="220" height="10" rx="5" fill="#1b2130"/><rect x="86" y="38" width="150" height="10" rx="5" fill="#3ddc97"/><g font-family="Space Grotesk" font-size="10" fill="#c3cbda"><rect x="86" y="60" width="220" height="24" rx="6" fill="#151b27"/><rect x="94" y="67" width="10" height="10" rx="2" fill="#3ddc97"/><text x="112" y="76">Grammar — present perfect</text><rect x="86" y="90" width="220" height="24" rx="6" fill="#151b27"/><rect x="94" y="97" width="10" height="10" rx="2" fill="#3ddc97"/><text x="112" y="106">7 new words · spaced review</text><rect x="86" y="120" width="220" height="24" rx="6" fill="#151b27"/><rect x="94" y="127" width="10" height="10" rx="2" fill="none" stroke="#5e6b80"/><text x="112" y="136">Podcast — 15 min</text><rect x="86" y="150" width="220" height="24" rx="6" fill="#151b27"/><rect x="94" y="157" width="10" height="10" rx="2" fill="none" stroke="#5e6b80"/><text x="112" y="166">Speaking question</text></g></svg>`;
+
+const projects=[
+ {kind:'AI · Full stack · 2026',name:'JobMatch AI',shot:shotJob,
+  desc:'A platform that helps job seekers in Tunisia get past applicant tracking systems and find real jobs that fit their CV.',
+  feat:['ATS check: upload a PDF, Word or text CV (English or French) and get a 0–100 score with a fix for every problem','CV builder with live preview and ATS-safe Word/PDF export','Real job openings synced every 6 hours, each with a match score','Career assistant powered by the Claude API, plus about 3,000 occupations and 13,500 skills (ESCO)','JWT auth with HttpOnly refresh cookies, Redis rate limiting and quotas, Alembic migrations, nightly verified backups'],
+  tech:['Python','FastAPI','PostgreSQL','Redis','Angular','Docker Compose','Claude API']},
+ {kind:'Web & mobile · Full stack · 2026',name:'MyDish',shot:shotDish,
+  desc:'A food delivery app for web and mobile, with separate spaces for customers, couriers and admins.',
+  feat:['Secure sign-in with JWT and Spring Security','Cart and ordering flow for customers','Live delivery tracking','Courier space and admin dashboard','Mobile build from the same codebase with Capacitor'],
+  tech:['Angular 16','TypeScript','Spring Boot 3','MongoDB','Capacitor','Docker']},
+ {kind:'Desktop app · 2026',name:'English Journey',shot:shotEng,
+  desc:'A Windows desktop app that guides a B2 learner through a 12-week English plan, one day at a time.',
+  feat:['72 grammar lessons, 720 words and 72 phrasal verbs, with daily tasks and a progress bar','Spaced-repetition word bank (reviews after 1, 3, 7 and 21 days)','Starting, checkpoint and final tests taken inside the app','Daily Windows reminders, system tray, backup export and import','Ships as a single portable .exe'],
+  tech:['Electron','JavaScript','HTML/CSS','electron-builder']}
+];
+$('#plist').innerHTML=projects.map(p=>`<article class="proj reveal"><div><span class="kind">${p.kind}</span><h3>${p.name}</h3><p>${p.desc}</p><ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="shot" aria-hidden="true">${p.shot}</div></article>`).join('');
+
+const mini=[
+ ['ExamGen — gamification module','Final-year project: a full gamification module for an educational platform, built on Spring Boot microservices with an Angular front end and MongoDB.',['Spring Boot','Angular','MongoDB','Microservices']],
+ ['Exam Score Prediction','Compared four regression models (Linear, Ridge, Decision Tree, Random Forest) to predict student performance, evaluated with 5-fold cross-validation.',['Python','Pandas','scikit-learn']],
+ ['Environmental association web app','A complete web app for the Environmental Association of Kélibia, from requirements to production, with JWT sign-in.',['Angular','PHP','MySQL']],
+ ['More projects','Team collaboration site (Symfony), online course platform (PHP/PDO, MySQL) and an employee manager (JavaFX, SQLite, MVC).',['Symfony','PHP','JavaFX']]
+];
+$('#mini').innerHTML=mini.map(m=>`<article class="reveal"><h3>${m[0]}</h3><p>${m[1]}</p><ul class="chips">${m[2].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+
+/* timeline */
+const tl=[
+ ['Feb – Jun 2026','Full-Stack Developer Intern — Final-year project','ExamGen educational platform · Kélibia','Built secure REST APIs with Spring Boot consumed by an Angular interface, and designed a complete gamification module to raise user engagement. MongoDB, microservices, SCRUM team with Git/GitHub.'],
+ ['Jan – Feb 2025','Web Developer Intern','Environmental Association of Kélibia','Delivered a full web application (Angular, PHP, MySQL) from requirements to production: database design, SQL queries, functional tests and JWT authentication.'],
+ ['Jan – Feb 2024','Observation internship','Tunisie Telecom','Network infrastructure, maintenance and technical support.'],
+ ['2023 – 2026','Licence in Computer Technology — Web & Multimedia Development','ISET Kélibia',''],
+ ['AIESEC','Team Leader (Exchange Sales) · OCVP External Relations · OC Sales','AIESEC in Tunisia','Led a team, coordinated with partners and tracked goals — the same skills I use to manage client projects.']
+];
+$('#tl').innerHTML=tl.map(t=>`<li class="reveal"><span class="when">${t[0]}</span><h3>${t[1]}</h3><div class="where">${t[2]}</div>${t[3]?`<p>${t[3]}</p>`:''}</li>`).join('');
+
+/* stack */
+const stk=[
+ ['Languages',['Python','TypeScript','JavaScript','Java','PHP','SQL','C#']],
+ ['Backend',['FastAPI','Spring Boot','Spring Security','Symfony','SQLAlchemy','Alembic','JWT']],
+ ['Frontend & apps',['Angular','Angular Material','Capacitor','Electron','HTML5','CSS3','Bootstrap']],
+ ['Databases',['PostgreSQL','MySQL','MongoDB','Redis','SQLite']],
+ ['Data & AI',['Pandas','NumPy','scikit-learn','Matplotlib','Jupyter','Claude API']],
+ ['DevOps & tools',['Docker','Docker Compose','nginx','Git','GitHub','Postman','Swagger','Linux']]
+];
+$('#stk').innerHTML=stk.map(s=>`<div class="reveal"><h3>${s[0]}</h3><ul class="chips">${s[1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+
+/* console */
+const out=$('#cout'),cin=$('#cin');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmds={
+ help:'Commands: <span class="k">about</span>, <span class="k">services</span>, <span class="k">projects</span>, <span class="k">stack</span>, <span class="k">contact</span>, <span class="k">hire</span>, <span class="k">clear</span>',
+ about:'Nour Mansour — full-stack developer from Nabeul, Tunisia.\nPython (FastAPI), Java (Spring Boot), Angular. Web, mobile and desktop.',
+ services:'• Web applications\n• APIs & backends\n• Mobile & desktop apps\n• AI features\n• Deployment & maintenance',
+ projects:'• JobMatch AI — CV analysis & job matching (FastAPI, Angular)\n• MyDish — food delivery, web + mobile (Spring Boot, Angular)\n• English Journey — Electron desktop learning app\n• ExamGen — gamification module (Spring Boot microservices)',
+ stack:'FastAPI · Spring Boot · Angular · PostgreSQL · MongoDB · Redis · Docker',
+ contact:'Email: nourmansour301@email.com\nPhone/WhatsApp: +216 55 237 365\nGitHub: github.com/nour530',
+ hire:'<span class="s">✔ Available.</span> Scroll to the contact form, or type <span class="k">contact</span>.'
+};
+const print=h=>{out.innerHTML+=h+'\n';out.scrollTop=out.scrollHeight};
+print('Welcome to NourOS v1.0 — type <span class="k">help</span> to see commands.');
+const run=v=>{
+ const c=v.trim().toLowerCase();if(!c)return;
+ print('<span class="pr">nour@portfolio:~$</span> '+esc(v));
+ if(c==='clear'){out.innerHTML='';return}
+ print(cmds[c]||`command not found: ${esc(c)} — try <span class="k">help</span>`);
+};
+$('#cform').addEventListener('submit',e=>{e.preventDefault();run(cin.value);cin.value=''});
+$('#hint').innerHTML=['help','about','projects','stack','hire'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('#hint').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
+
+/* copy buttons */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(_){b.textContent='Select & copy'}
+ setTimeout(()=>b.textContent='Copy',1800);
+}));
+
+/* contact form -> email draft */
+$('#cf').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,o=$('#cfout');
+ if(!f.name.value.trim()||!f.email.value.includes('@')||!f.msg.value.trim()){o.style.color='#ff8a73';o.textContent='Please fill in your name, a valid email and a few words about the project.';return}
+ const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nProject type: ${f.type.value}\nBudget: ${f.budget.value}\n\n${f.msg.value}`;
+ location.href='mailto:nourmansour301@email.com?subject='+encodeURIComponent('Project request — '+f.type.value)+'&body='+encodeURIComponent(body);
+ o.style.color='';o.textContent='Your email app should open with the message ready. If it doesn\'t, write to nourmansour301@email.com.';
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
