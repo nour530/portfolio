@@ -243,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 style="margin-top:10px">Have a project in mind?</h2>
     <p class="lede">Tell me what you want to build. I usually reply within 24 hours with questions or a first estimate.</p>
     <div class="cinfo">
-      <div><span><small>Email</small>nourmansour301@email.com</span><button data-copy="nourmansour301@email.com">Copy</button></div>
+      <div><span><small>Email</small>nourmansour301@gmail.com</span><button data-copy="nourmansour301@gmail.com">Copy</button></div>
       <div><span><small>Phone / WhatsApp</small>+216 55 237 365</span><button data-copy="+21655237365">Copy</button></div>
       <div><span><small>GitHub</small>github.com/nour530</span><a class="btn" style="min-height:40px" href="https://github.com/nour530">Open</a></div>
     </div>
@@ -386,7 +386,7 @@ const cmds={
  services:'• Web applications\n• APIs & backends\n• Mobile & desktop apps\n• AI features\n• Deployment & maintenance',
  projects:'• JobMatch AI — CV analysis & job matching (FastAPI, Angular)\n• MyDish — food delivery, web + mobile (Spring Boot, Angular)\n• English Journey — Electron desktop learning app\n• ExamGen — gamification module (Spring Boot microservices)',
  stack:'FastAPI · Spring Boot · Angular · PostgreSQL · MongoDB · Redis · Docker',
- contact:'Email: nourmansour301@email.com\nPhone/WhatsApp: +216 55 237 365\nGitHub: github.com/nour530',
+ contact:'Email: nourmansour301@gmail.com\nPhone/WhatsApp: +216 55 237 365\nGitHub: github.com/nour530',
  hire:'<span class="s">✔ Available.</span> Scroll to the contact form, or type <span class="k">contact</span>.'
 };
 const print=h=>{out.innerHTML+=h+'\n';out.scrollTop=out.scrollHeight};
@@ -412,8 +412,8 @@ $('#cf').addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,o=$('#cfout');
  if(!f.name.value.trim()||!f.email.value.includes('@')||!f.msg.value.trim()){o.style.color='#ff8a73';o.textContent='Please fill in your name, a valid email and a few words about the project.';return}
  const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nProject type: ${f.type.value}\nBudget: ${f.budget.value}\n\n${f.msg.value}`;
- location.href='mailto:nourmansour301@email.com?subject='+encodeURIComponent('Project request — '+f.type.value)+'&body='+encodeURIComponent(body);
- o.style.color='';o.textContent='Your email app should open with the message ready. If it doesn\'t, write to nourmansour301@email.com.';
+ location.href='mailto:nourmansour301@gmail.com?subject='+encodeURIComponent('Project request — '+f.type.value)+'&body='+encodeURIComponent(body);
+ o.style.color='';o.textContent='Your email app should open with the message ready. If it doesn\'t, write to nourmansour301@gmail.com.';
 });
 
 /* reveal on scroll */
