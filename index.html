@@ -336,7 +336,8 @@ const projects=[
  {kind:'AI · Full stack · 2026',name:'JobMatch AI',shot:shotJob,
   desc:'A platform that helps job seekers in Tunisia get past applicant tracking systems and find real jobs that fit their CV.',
   feat:['ATS check: upload a PDF, Word or text CV (English or French) and get a 0–100 score with a fix for every problem','CV builder with live preview and ATS-safe Word/PDF export','Real job openings synced every 6 hours, each with a match score','Career assistant powered by the Claude API, plus about 3,000 occupations and 13,500 skills (ESCO)','JWT auth with HttpOnly refresh cookies, Redis rate limiting and quotas, Alembic migrations, nightly verified backups'],
-  tech:['Python','FastAPI','PostgreSQL','Redis','Angular','Docker Compose','Claude API']},
+  tech:['Python','FastAPI','PostgreSQL','Redis','Angular','Docker Compose','Claude API'],
+  code:'https://github.com/nour530/CV_Analysis'},
  {kind:'Web & mobile · Full stack · 2026',name:'MyDish',shot:shotDish,
   desc:'A food delivery app for web and mobile, with separate spaces for customers, couriers and admins.',
   feat:['Secure sign-in with JWT and Spring Security','Cart and ordering flow for customers','Live delivery tracking','Courier space and admin dashboard','Mobile build from the same codebase with Capacitor'],
@@ -344,9 +345,10 @@ const projects=[
  {kind:'Desktop app · 2026',name:'English Journey',shot:shotEng,
   desc:'A Windows desktop app that guides a B2 learner through a 12-week English plan, one day at a time.',
   feat:['72 grammar lessons, 720 words and 72 phrasal verbs, with daily tasks and a progress bar','Spaced-repetition word bank (reviews after 1, 3, 7 and 21 days)','Starting, checkpoint and final tests taken inside the app','Daily Windows reminders, system tray, backup export and import','Ships as a single portable .exe'],
-  tech:['Electron','JavaScript','HTML/CSS','electron-builder']}
+  tech:['Electron','JavaScript','HTML/CSS','electron-builder'],
+  demo:'https://english-journey-lime.vercel.app',code:'https://github.com/nour530/english-journey-tracker'}
 ];
-$('#plist').innerHTML=projects.map(p=>`<article class="proj reveal"><div><span class="kind">${p.kind}</span><h3>${p.name}</h3><p>${p.desc}</p><ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="shot" aria-hidden="true">${p.shot}</div></article>`).join('');
+$('#plist').innerHTML=projects.map(p=>`<article class="proj reveal"><div><span class="kind">${p.kind}</span><h3>${p.name}</h3><p>${p.desc}</p><ul class="feat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul><ul class="chips">${p.tech.map(t=>`<li>${t}</li>`).join('')}</ul>${p.demo||p.code?`<div class="cta" style="margin-top:20px">${p.demo?`<a class="btn p" href="${p.demo}">Live demo</a>`:''}${p.code?`<a class="btn" href="${p.code}">Source code</a>`:''}</div>`:''}</div><div class="shot" aria-hidden="true">${p.shot}</div></article>`).join('');
 
 const mini=[
  ['ExamGen — gamification module','Final-year project: a full gamification module for an educational platform, built on Spring Boot microservices with an Angular front end and MongoDB.',['Spring Boot','Angular','MongoDB','Microservices']],
