@@ -47,7 +47,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);fl
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
 .name{font-size:clamp(56px,9vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.92;margin:22px 0 18px}
 .name span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.role{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0}
+.role{font-size:clamp(15px,1.55vw,21px);font-weight:500;margin:0;white-space:nowrap}
 .role em{font-style:normal;color:var(--acc)}
 .hero p.lede{font-size:18px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -137,7 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.hgrid,.about,.contact,.proj{grid-template-columns:1fr}.proj:nth-child(even) .shot{order:0}.term pre{min-height:300px}}
-@media(max-width:600px){.links{display:none}.row2{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.term pre{font-size:13px}}
+@media(max-width:600px){.role{white-space:normal}.links{display:none}.row2{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.term pre{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -162,7 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="socials">
       <a href="https://github.com/nour530">GitHub · nour530</a>
-      <a href="https://linkedin.com/in/nourmansour">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/nour-mansour-2b769a2b1/">LinkedIn</a>
       <span>Nabeul, Tunisia · remote worldwide</span>
     </div>
   </div>
@@ -245,6 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="cinfo">
       <div><span><small>Email</small>nourmansour301@gmail.com</span><button data-copy="nourmansour301@gmail.com">Copy</button></div>
       <div><span><small>Phone / WhatsApp</small>+216 55 237 365</span><button data-copy="+21655237365">Copy</button></div>
+      <div><span><small>LinkedIn</small>Nour Mansour</span><a class="btn" style="min-height:40px" href="https://www.linkedin.com/in/nour-mansour-2b769a2b1/">Open</a></div>
       <div><span><small>GitHub</small>github.com/nour530</span><a class="btn" style="min-height:40px" href="https://github.com/nour530">Open</a></div>
     </div>
   </div>
@@ -258,8 +259,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <label>Budget<select name="budget"><option>Not sure yet</option><option>Under 1,000 TND</option><option>1,000 – 3,000 TND</option><option>3,000 TND +</option></select></label>
     </div>
     <label>About your project<textarea name="msg" required placeholder="What should it do, who will use it, and when do you need it?"></textarea></label>
-    <button class="btn p" type="submit">Send by email</button>
+    <button class="btn p" type="submit" id="cfsend">Send message</button>
     <p class="out" id="cfout" role="status"></p>
+    <p class="lede" style="margin:0;font-size:15px">Prefer chatting? <a id="cfwa" href="https://wa.me/21655237365" style="color:var(--acc2)">Message me on WhatsApp</a></p>
   </form>
 </div></section>
 
@@ -410,13 +412,23 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
  setTimeout(()=>b.textContent='Copy',1800);
 }));
 
-/* contact form -> email draft */
-$('#cf').addEventListener('submit',e=>{
- e.preventDefault();const f=e.target,o=$('#cfout');
- if(!f.name.value.trim()||!f.email.value.includes('@')||!f.msg.value.trim()){o.style.color='#ff8a73';o.textContent='Please fill in your name, a valid email and a few words about the project.';return}
- const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nProject type: ${f.type.value}\nBudget: ${f.budget.value}\n\n${f.msg.value}`;
- location.href='mailto:nourmansour301@gmail.com?subject='+encodeURIComponent('Project request — '+f.type.value)+'&body='+encodeURIComponent(body);
- o.style.color='';o.textContent='Your email app should open with the message ready. If it doesn\'t, write to nourmansour301@gmail.com.';
+/* contact form -> sent straight to Nour's inbox (FormSubmit), WhatsApp as a backup */
+const cf=$('#cf'),wa=$('#cfwa');
+const waText=f=>`Hi Nour, I'm ${f.name.value||'...'}. Project: ${f.type.value} (budget: ${f.budget.value}). ${f.msg.value}`;
+cf.addEventListener('input',()=>{wa.href='https://wa.me/21655237365?text='+encodeURIComponent(waText(cf))});
+cf.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,o=$('#cfout'),btn=$('#cfsend');
+ if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())||!f.msg.value.trim()){o.style.color='#ff8a73';o.textContent='Please fill in your name, a valid email and a few words about the project.';return}
+ btn.disabled=true;btn.textContent='Sending…';o.style.color='';o.textContent='';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/nourmansour301@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({name:f.name.value.trim(),email:f.email.value.trim(),project_type:f.type.value,budget:f.budget.value,message:f.msg.value.trim(),_replyto:f.email.value.trim(),_subject:'New project request from your portfolio',_template:'table',_captcha:'false'})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||String(d.success)==='false')throw new Error(d.message||'send failed');
+  o.style.color='';o.textContent='Thank you! Your message was sent. I\'ll reply to '+f.email.value.trim()+' within 24 hours.';f.reset();
+ }catch(err){
+  o.style.color='#ff8a73';o.textContent='Sorry, the message could not be sent right now. Please use WhatsApp below or email nourmansour301@gmail.com.';
+ }finally{btn.disabled=false;btn.textContent='Send message'}
 });
 
 /* reveal on scroll */
