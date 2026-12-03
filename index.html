@@ -412,23 +412,20 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
  setTimeout(()=>b.textContent='Copy',1800);
 }));
 
-/* contact form -> sent straight to Nour's inbox (FormSubmit), WhatsApp as a backup */
-const cf=$('#cf'),wa=$('#cfwa');
+/* contact form -> ready-to-send email in Gmail (or the visitor's email app), WhatsApp as a backup */
+const cf=$('#cf'),wa=$('#cfwa'),TO='nourmansour301@gmail.com';
+const msgParts=f=>{const subject='Project request: '+f.type.value+' ('+f.name.value.trim()+')';
+ const body=`Hi Nour,\n\n${f.msg.value.trim()}\n\nProject type: ${f.type.value}\nBudget: ${f.budget.value}\n\n${f.name.value.trim()}\n${f.email.value.trim()}`;return {subject,body}};
 const waText=f=>`Hi Nour, I'm ${f.name.value||'...'}. Project: ${f.type.value} (budget: ${f.budget.value}). ${f.msg.value}`;
 cf.addEventListener('input',()=>{wa.href='https://wa.me/21655237365?text='+encodeURIComponent(waText(cf))});
-cf.addEventListener('submit',async e=>{
- e.preventDefault();const f=e.target,o=$('#cfout'),btn=$('#cfsend');
+cf.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,o=$('#cfout');
  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())||!f.msg.value.trim()){o.style.color='#ff8a73';o.textContent='Please fill in your name, a valid email and a few words about the project.';return}
- btn.disabled=true;btn.textContent='Sending…';o.style.color='';o.textContent='';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/nourmansour301@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({name:f.name.value.trim(),email:f.email.value.trim(),project_type:f.type.value,budget:f.budget.value,message:f.msg.value.trim(),_replyto:f.email.value.trim(),_subject:'New project request from your portfolio',_template:'table',_captcha:'false'})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||String(d.success)==='false')throw new Error(d.message||'send failed');
-  o.style.color='';o.textContent='Thank you! Your message was sent. I\'ll reply to '+f.email.value.trim()+' within 24 hours.';f.reset();
- }catch(err){
-  o.style.color='#ff8a73';o.textContent='Sorry, the message could not be sent right now. Please use WhatsApp below or email nourmansour301@gmail.com.';
- }finally{btn.disabled=false;btn.textContent='Send message'}
+ const {subject,body}=msgParts(f);
+ const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ const mailto='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ window.open(gmail,'_blank','noopener');
+ o.style.color='';o.innerHTML='Your message is ready in a new Gmail tab, just press <b>Send</b> there. Not using Gmail? <a href="'+mailto+'" style="color:var(--acc2)">Open it in your email app</a>, or write to '+TO+'.';
 });
 
 /* reveal on scroll */
